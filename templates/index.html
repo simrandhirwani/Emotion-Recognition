@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detector AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>😊 Emotion Detection AI 😠</h1>
+        <p>Real-time Facial Expression Recognition using Deep Learning</p>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Live Webcam</h2>
+                <div class="video-container">
+                    <img src="{{ url_for('video_feed') }}" width="100%">
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Predict from Image</h2>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" accept="image/*" required>
+                    <button type="submit">Analyze Image</button>
+                </form>
+
+                {% if prediction %}
+                <div class="result-box">
+                    <h3>Result: <span>{{ prediction }}</span></h3>
+                    {% if image_path %}
+                    <img src="{{ image_path }}" alt="Analyzed Face" width="200px">
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
